@@ -1,0 +1,21 @@
+[Unit]
+Description=MeshCentral → GLPI Sync Daemon
+Documentation=https://glpi.amk-group.org
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=glpisync
+Group=glpisync
+WorkingDirectory=/opt/glpi-sync
+EnvironmentFile=/opt/glpi-sync/.env
+ExecStart=/usr/bin/python3 /opt/glpi-sync/meshcentral_glpi_sync.py --daemon
+Restart=on-failure
+RestartSec=30
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=glpi-sync
+
+[Install]
+WantedBy=multi-user.target
